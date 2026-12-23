@@ -48,21 +48,15 @@ The two scenarios where this can be found are:
 
 If either of these scenarios is detected, the console will apply the "wrong-way verbs" flag to the command-line application connection and reject calls to the following APIs and API groups to reduce the surface of communication between the levels:
 
-:::row:::
-    :::column:::
-        [ReadConsoleOutput](readconsoleoutput.md)  
-        [ReadConsoleOutputCharacter](readconsoleoutputcharacter.md)  
-        [ReadConsoleOutputAttribute](readconsoleoutputattribute.md)  
-        APIs which may read the contents of console history entries
-    :::column-end:::
-    :::column:::
-        [WriteConsoleInput](writeconsoleinput.md)  
-        [AddConsoleAlias](addconsolealias.md)
-    :::column-end:::
-:::row-end:::
+- [ReadConsoleOutput](readconsoleoutput.md)
+- [ReadConsoleOutputCharacter](readconsoleoutputcharacter.md)
+- [ReadConsoleOutputAttribute](readconsoleoutputattribute.md)
+- [WriteConsoleInput](writeconsoleinput.md)
+- [AddConsoleAlias](addconsolealias.md)
+- APIs which may read the contents of console history entries
 
 > [!NOTE]
-> By design, this restriction does not include:
+> This restriction does not include:
 > - APIs which can [count](getconsolehistoryinfo.md) or [delete](setconsolehistoryinfo.md) console history entries.
 > - APIs which can [read console aliases](getconsolealias.md) or their [associated applications](getconsolealiasexes.md).
 > - APIs which can produce console output.
