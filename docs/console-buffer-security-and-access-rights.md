@@ -46,17 +46,28 @@ The two scenarios where this can be found are:
 1. **[Universal Windows Platform console apps](/windows/uwp/launch-resume/console-uwp)**. As these are cousins of other Universal Windows Platform applications, they hold a promise that they are isolated from other applications and provide user guarantees around the effects of their operation.
 1. Any console application intentionally launched with a lower **[integrity level](/windows/win32/secauthz/mandatory-integrity-control)** than the existing session which can be accomplished with **[labeling or token manipulation during CreateProcess](/previous-versions/dotnet/articles/bb625960(v=msdn.10))**.
 
-If either of these scenarios is detected, the console will apply the "wrong-way verbs" flag to the command-line application connection and reject calls to the following APIs to reduce the surface of communication between the levels:
+If either of these scenarios is detected, the console will apply the "wrong-way verbs" flag to the command-line application connection and reject calls to the following APIs and API groups to reduce the surface of communication between the levels:
 
 :::row:::
     :::column:::
         [ReadConsoleOutput](readconsoleoutput.md)  
         [ReadConsoleOutputCharacter](readconsoleoutputcharacter.md)  
         [ReadConsoleOutputAttribute](readconsoleoutputattribute.md)  
+        APIs which may read the contents of console history entries
     :::column-end:::
     :::column:::
         [WriteConsoleInput](writeconsoleinput.md)  
+        [AddConsoleAlias](addconsolealias.md)
     :::column-end:::
 :::row-end:::
+
+> [!NOTE]
+> By design, this restriction does not include:
+> - APIs which can [count](getconsolehistoryinfo.md) or [delete](setconsolehistoryinfo.md) console history entries.
+> - APIs which can [read console aliases](getconsolealias.md) or their [associated applications](getconsolealiasexes.md).
+> - APIs which can produce console output.
+> - APIs which can read console input, either destructively ([ReadConsoleInput](readconsoleinput.md)) or non-destructively ([PeekConsoleInput](peekconsoleinput.md) and [ReadConsoleInputEx](readconsoleinputex.md) with the `CONSOLE_READ_NOREMOVE` flag).
+>
+> The manipulation of console history counts and the consumption of console aliases does not provide applications access to privileged information or control over a privileged process.
 
 Rejected calls will receive an **access denied** error code, the same as if the read or write permission were denied by the security descriptors on the object.
